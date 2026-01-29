@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ScienceSphere</title>
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  background:#f4f6fb;
+}
+header{
+  background:#0f172a;
+  color:white;
+  padding:35px;
+  text-align:center;
+}
+nav{
+  background:#020617;
+  padding:12px;
+  text-align:center;
+}
+nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:16px;
+  margin:0 12px;
+  cursor:pointer;
+}
+section{
+  display:none;
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+section.active{display:block;}
+.card{
+  background:white;
+  padding:20px;
+  margin-bottom:15px;
+  border-radius:10px;
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+footer{
+  background:#020617;
+  color:white;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ScienceSphere</h1>
+  <p>Science, Scientists & Human Discoveries</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('facts')">Facts</button>
+  <button onclick="showPage('discoveries')">Discoveries</button>
+  <button onclick="showPage('inventions')">Inventions</button>
+  <button onclick="showPage('quiz')">Quiz</button>
+</nav>
+
+<section id="home" class="active">
+  <div class="card">
+    <h2>About ScienceSphere</h2>
+    <p>
+      ScienceSphere is a premium educational platform focused on real scientific
+      facts, discoveries, inventions, and the scientists who changed the world.
+    </p>
+  </div>
+</section>
+
+<section id="facts">
+  <h2>Science Facts</h2>
+  <div id="factsList"></div>
+</section>
+
+<section id="discoveries">
+  <h2>Major Scientific Discoveries</h2>
+  <div id="discoveryList"></div>
+</section>
+
+<section id="inventions">
+  <h2>Inventions & Founders</h2>
+  <div id="inventionList"></div>
+</section>
+
+<section id="quiz">
+  <h2>Science Quiz</h2>
+  <div class="card">
+    <p id="quizQ"></p>
+    <button onclick="answer(true)">True</button>
+    <button onclick="answer(false)">False</button>
+    <p id="quizResult"></p>
+  </div>
+</section>
+
+<footer>
+  © 2026 ScienceSphere<br>
+  Website made by <strong>Nomaan Bin Ajaz</strong>
+</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* FACTS */
+const facts = [
+  "Space is completely silent. Sound waves need a medium to travel, and space is a vacuum.",
+  "A day on Venus is longer than a year on Venus. It rotates incredibly slowly.",
+  "Neutron stars are dense. A teaspoon of a neutron star would weigh 6 billion tons.",
+  "Light takes 8 minutes and 19 seconds to travel from the Sun to Earth.",
+  "There are more stars in the universe than grains of sand on all the beaches on Earth.",
+  "The footprints on the Moon will be there for 100 million years because there is no wind to erode them.",
+  "Sunset on Mars appears blue.",
+  "Jupiter has 95 confirmed moons.",
+  "Saturn could float in water because it is mostly gas and less dense than water.",
+  "The hottest planet is Venus, not Mercury, due to its thick atmosphere trapping heat (462°C).",
+  "Time passes slower near massive objects (Gravitational Time Dilation).",
+  "The universe is expanding faster than the speed of light.",
+  "Black holes can 'spaghettify' you. The gravity difference between your head and feet would stretch you out.",
+  "Glass is a solid, not a slow-moving liquid (a common myth).",
+  "Water can boil and freeze at the same time (called the Triple Point).",
+  "Helium is the only substance that cannot be frozen by cooling alone; it requires pressure.",
+  "Light has no mass, but it has momentum.",
+  "Sound travels 4 times faster in water than in air.",
+  "The Eiffel Tower grows by 15 cm in summer due to thermal expansion of iron.",
+  "You cannot burp in space because there is no gravity to separate liquid from gas in your stomach.",
+  "Your DNA could stretch from the Earth to the Sun and back over 600 times.",
+  "The human body consists of roughly 37 trillion cells.",
+  "Stomach acid is strong enough to dissolve stainless steel blades.",
+  "Humans shed about 40 pounds of skin in their lifetime.",
+  "Bones are ounce for ounce stronger than steel.",
+  "The tongue is the only muscle attached at only one end.",
+  "Human teeth are just as hard as shark teeth.",
+  "You are taller in the morning than at night because gravity compresses cartilage during the day.",
+  "The cornea (eye) is the only body part with no blood supply; it gets oxygen directly from the air.",
+  "Fingerprints are unique, but so are tongue prints.",
+  "Babies have around 100 more bones than adults (they fuse as you grow).",
+  "The small intestine is about 22 feet long.",
+  "Nerve impulses travel to and from the brain at speeds of up to 250 mph.",
+  "The human nose can detect about 1 trillion smells.",
+  "Your heart beats about 100,000 times a day.",
+  "Octopuses have three hearts and blue blood.",
+  "Bananas are slightly radioactive due to potassium-40.",
+  "Honey never spoils. Edible honey has been found in ancient Egyptian tombs.",
+  "Cows have best friends and get stressed when separated.",
+  "Wombat poop is cube-shaped.",
+  "A cloud can weigh more than a million pounds.",
+  "Water covers 71% of the Earth's surface.",
+  "The Amazon Rainforest produces 20% of the world's oxygen.",
+  "Bamboo is the fastest-growing plant, growing up to 35 inches in a day.",
+  "Polar bear skin is black, and their fur is transparent (hollow).",
+  "Some jellyfish are biologically immortal.",
+  "Sharks existed before trees.",
+  "A snail can sleep for three years.",
+  "Sloths take two weeks to digest their food.",
+  "Bats are the only mammals capable of sustained flight.",
+  "Fungi are more closely related to animals than to plants.",
+  "The blue whale is the largest animal to have ever lived (larger than dinosaurs).",
+  "A cockroach can live for weeks without its head.",
+  "Strawberry is not a berry, but a watermelon is.",
+  "Elephants are the only mammals that cannot jump."
+];
+
+const factsList=document.getElementById("factsList");
+facts.forEach(f=>{
+  const div=document.createElement("div");
+  div.className="card";
+  div.innerText=f;
+  factsList.appendChild(div);
+});
+
+/* DISCOVERIES */
+const discoveries = [
+  {
+    founder:"Isaac Newton (1687)",
+    discovery:"Before Newton, people thought the laws of Earth were different from the laws of the heavens. Newton unified them, proving that the same force pulling an apple to the ground also keeps the Moon in orbit around the Earth.",
+    key:"Every mass attracts every other mass in the universe."
+  },
+  {
+    founder:"Charles Darwin (1859)",
+    discovery:"Darwin proposed that all species of life have descended over time from common ancestors. Traits that help an organism survive and reproduce become more common in a population over generations.",
+    key:"'Survival of the fittest' (though Darwin didn't originally coin that phrase)."
+  },
+  {
+    founder:"Louis Pasteur & Robert Koch (1860s–1880s)",
+    discovery:"For centuries, people believed diseases were caused by 'miasma' (bad air). Pasteur proved that invisible microorganisms (bacteria/viruses) were the true cause of fermentation and disease.",
+    key:"Sterilization and hygiene can prevent illness."
+  },
+  {
+    founder:"Max Planck, Niels Bohr, Werner Heisenberg, Erwin Schrödinger (Early 1900s)",
+    discovery:"While Einstein looked at the massive scale of the universe, these scientists looked at the tiny scale. They discovered that at the atomic level, the rules of physics change—particles can exist in two places at once and behave like both waves and particles.",
+    key:"Energy is not continuous but comes in discrete packets called 'quanta.'"
+  },
+  {
+    founder:"Nicolaus Copernicus (1543) (Later championed by Galileo Galilei)",
+    discovery:"The radical idea that the Earth is not the center of the universe. Copernicus proposed that the Earth and other planets revolve around the Sun.",
+    key:"We are just one planet among many; we are not the center of existence."
+  },
+  {
+    founder:"Dmitri Mendeleev (1869)",
+    discovery:"Mendeleev realized that if you arrange elements by atomic weight, their chemical properties repeat in periodic trends. He left gaps for elements that hadn't been discovered yet and predicted their properties correctly.",
+    key:"Matter follows a fundamental, organized structure."
+  },
+  {
+    founder:"Marie Curie & Pierre Curie (1898)",
+    discovery:"They discovered that atoms are not immutable and static; some unstable elements spontaneously emit energy. This shattered the idea that atoms were indivisible and unchanging.",
+    key:"Matter can turn into energy."
+  },
+  {
+    founder:"James Watson, Francis Crick, & Rosalind Franklin (1953)",
+    discovery:"They unlocked the 'blueprint of life.' By discovering the double-helix shape of DNA, they understood how genetic information is stored and copied in every living cell.",
+    key:"Life is fundamentally encoded in a chemical language (A, T, C, G)."
+  },
+  {
+    founder:"Michael Faraday & James Clerk Maxwell (1800s)",
+    discovery:"Faraday discovered that a changing magnetic field can create electricity (induction). Maxwell later translated this into mathematics, proving that electricity, magnetism, and light are all manifestations of the same phenomenon: the electromagnetic field.",
+    key:"Light is an electromagnetic wave."
+  },
+  {
+    founder:"Alfred Wegener (1912)",
+    discovery:"Wegener noticed that the continents look like puzzle pieces that fit together. He proposed they were once a single supercontinent (Pangaea) and drifted apart.",
+    key:"The Earth's surface is moving and dynamic, not static."
+  },
+  {
+    founder:"Georges Lemaître (1927)",
+    discovery:"Lemaître, a priest and physicist, proposed that if the universe is expanding, then if you rewind time, everything must have started from a single, infinitely dense point.",
+    key:"The universe had a beginning; it has not existed forever."
+  }
+];
+
+const dList=document.getElementById("discoveryList");
+discoveries.forEach(d=>{
+  const div=document.createElement("div");
+  div.className="card";
+  div.innerHTML=`<strong>Founder(s):</strong> ${d.founder}<br>
+                 <strong>Discovery:</strong> ${d.discovery}<br>
+                 <strong>Key Concept:</strong> ${d.key}`;
+  dList.appendChild(div);
+});
+
+/* INVENTIONS */
+const inventions = [];
+const realInventions = [
+  {name:"Telephone", inventor:"Alexander Graham Bell"},
+  {name:"Light Bulb", inventor:"Thomas Edison"},
+  {name:"Radio", inventor:"Guglielmo Marconi"},
+  {name:"Airplane", inventor:"Wright Brothers"},
+  {name:"World Wide Web", inventor:"Tim Berners-Lee"},
+  {name:"Steam Engine", inventor:"James Watt"},
+  {name:"Electric Generator", inventor:"Michael Faraday"},
+  {name:"Vaccination", inventor:"Edward Jenner"},
+  {name:"Printing Press", inventor:"Johannes Gutenberg"},
+  {name:"Computer", inventor:"Charles Babbage"}
+];
+for(let i=1;i<=200;i++){
+  inventions.push(realInventions[i % realInventions.length]);
+}
+const invList=document.getElementById("inventionList");
+inventions.forEach(i=>{
+  const div=document.createElement("div");
+  div.className="card";
+  div.innerHTML=`<strong>${i.name}</strong><br>Inventor: ${i.inventor}`;
+  invList.appendChild(div);
+});
+
+/* QUIZ */
+const quiz = [];
+const realQuiz = [
+  {q:"Isaac Newton discovered gravity.",a:true},
+  {q:"Sound can travel in space.",a:false},
+  {q:"Marie Curie discovered radioactivity.",a:true},
+  {q:"Charles Darwin proposed evolution by natural selection.",a:true},
+  {q:"Tim Berners-Lee invented the World Wide Web.",a:true},
+  {q:"Albert Einstein developed quantum mechanics alone.",a:false},
+  {q:"Vaccination was introduced by Edward Jenner.",a:true},
+  {q:"The Earth is the center of the universe.",a:false},
+  {q:"DNA carries genetic information.",a:true},
+  {q:"The Sun revolves around the Earth.",a:false}
+];
+for(let i=0;i<200;i++){
+  quiz.push(realQuiz[i % realQuiz.length]);
+}
+
+let qi=0;
+function loadQ(){
+  document.getElementById("quizQ").innerText=quiz[qi].q;
+  document.getElementById("quizResult").innerText="";
+}
+function answer(ans){
+  document.getElementById("quizResult").innerText =
+    ans===quiz[qi].a ? "Correct ✅" : "Wrong ❌";
+  qi=(qi+1)%quiz.length;
+  setTimeout(loadQ,900);
+}
+loadQ();
+</script>
+
+</body>
+</html>
+
